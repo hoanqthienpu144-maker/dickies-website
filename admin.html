@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DICKIES | Quản trị sản phẩm</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#171717;--muted:#777;--line:#e8e8e8;--paper:#fff;--soft:#f5f4f1}
+*{box-sizing:border-box}body{margin:0;background:#f7f7f5;color:var(--ink);font-family:'DM Sans',Arial,sans-serif}button,input,select{font:inherit}button{cursor:pointer}.top{height:76px;background:#171717;color:white;display:flex;align-items:center;justify-content:space-between;padding:0 5%}.logo{font-weight:800;letter-spacing:5px;font-size:25px}.top a{color:white;text-decoration:none;font-size:11px;border:1px solid #777;padding:10px 14px}.wrap{max-width:1200px;margin:34px auto;padding:0 24px}.intro{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:24px}.intro h1{font-size:27px;margin:0 0 7px}.intro p{font-size:12px;color:#777;margin:0}.stats{font-size:11px;color:#777}.panel{background:white;border:1px solid var(--line);padding:24px;margin-bottom:22px}.panel h2{font-size:15px;margin:0 0 20px}.formgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.field label{display:block;font-size:10px;font-weight:700;margin-bottom:7px;letter-spacing:.4px}.field input,.field select{width:100%;height:42px;border:1px solid #ddd;padding:0 11px;background:white;font-size:12px}.actions{display:flex;gap:9px;margin-top:18px;flex-wrap:wrap}.btn{border:0;background:#171717;color:white;padding:12px 18px;font-size:10px;font-weight:700;letter-spacing:.5px}.btn.light{background:white;color:#222;border:1px solid #ddd}.btn.danger{background:#fff;color:#a22;border:1px solid #e3caca}.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:680px}th,td{text-align:left;padding:13px 10px;border-bottom:1px solid var(--line);font-size:11px}th{font-size:9px;color:#888;letter-spacing:.7px}td img{width:48px;height:58px;object-fit:cover;background:var(--soft)}.product{display:flex;align-items:center;gap:11px;font-weight:600}.muted{color:#888}.rowactions{display:flex;gap:6px}.rowactions button{border:1px solid #ddd;background:white;padding:7px 9px;font-size:10px}.rowactions .del{color:#a22}.note{font-size:11px;color:#777;line-height:1.7;background:#f5f4f1;padding:14px;margin-top:18px}.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,15px);background:#171717;color:white;padding:12px 18px;font-size:11px;opacity:0;transition:.2s}.toast.show{opacity:1;transform:translate(-50%,0)}@media(max-width:750px){.formgrid{grid-template-columns:1fr 1fr}.intro{display:block}.stats{margin-top:12px}}@media(max-width:480px){.formgrid{grid-template-columns:1fr}.panel{padding:16px}.wrap{padding:0 14px}.top{padding:0 16px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="logo">DICKIES <span style="font-size:10px;letter-spacing:1px;font-weight:500">ADMIN</span></div><a href="index.html">← XEM WEBSITE</a></header>
+<main class="wrap">
+  <div class="intro"><div><h1>Quản lý sản phẩm</h1><p>Thêm mới, chỉnh sửa hoặc xóa sản phẩm trên cửa hàng DICKIES.</p></div><div class="stats" id="stats">Đang tải dữ liệu...</div></div>
+  <section class="panel">
+    <h2 id="formTitle">THÊM SẢN PHẨM MỚI</h2>
+    <form id="productForm">
+      <div class="formgrid">
+        <div class="field"><label for="name">TÊN SẢN PHẨM</label><input id="name" required placeholder="Ví dụ: Classic Logo Tee"></div>
+        <div class="field"><label for="subtitle">MÔ TẢ NGẮN</label><input id="subtitle" required placeholder="Áo thun basic · Cotton"></div>
+        <div class="field"><label for="price">GIÁ BÁN (VNĐ)</label><input id="price" type="number" min="0" required placeholder="299000"></div>
+        <div class="field"><label for="color">MÀU SẮC</label><select id="color"><option value="white">Trắng</option><option value="black">Đen</option><option value="beige">Be</option><option value="grey">Xám</option><option value="blue">Xanh</option></select></div>
+        <div class="field"><label for="type">LOẠI SẢN PHẨM</label><select id="type"><option value="basic">Áo thun basic</option><option value="graphic">Áo thun graphic</option><option value="oversize">Áo thun oversize</option><option value="polo">Áo polo</option></select></div>
+        <div class="field"><label for="sizes">KÍCH THƯỚC</label><input id="sizes" value="S M L XL" required placeholder="S M L XL"></div>
+        <div class="field" style="grid-column:span 2"><label for="image">ĐƯỜNG DẪN ẢNH (URL)</label><input id="image" type="url" required placeholder="https://..."></div>
+        <div class="field"><label for="tag">NHÃN</label><input id="tag" placeholder="NEW / BEST SELLER"></div>
+      </div>
+      <div class="actions"><button class="btn" type="submit" id="saveBtn">LƯU SẢN PHẨM</button><button class="btn light" type="button" id="cancelBtn" hidden>HỦY CHỈNH SỬA</button></div>
+    </form>
+    <div class="note">Lưu ý: Đây là trang quản trị bản demo. Dữ liệu được lưu trong LocalStorage của trình duyệt đang sử dụng, nên thay đổi sẽ hiển thị ở trang cửa hàng khi mở bằng cùng trình duyệt và cùng địa chỉ website. Chưa có tài khoản đăng nhập hoặc cơ sở dữ liệu dùng chung.</div>
+  </section>
+  <section class="panel">
+    <h2>DANH SÁCH SẢN PHẨM</h2>
+    <div class="tablewrap"><table><thead><tr><th>SẢN PHẨM</th><th>PHÂN LOẠI</th><th>GIÁ</th><th>KÍCH THƯỚC</th><th>THAO TÁC</th></tr></thead><tbody id="productRows"></tbody></table></div>
+  </section>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+const KEY='dickiesProducts';
+const defaults=[
+['Essential Cotton Tee — White','Áo thun basic · Cotton',259000,'white','basic','S M L XL','https://d2g420rz4bavii.cloudfront.net/itemimg/DA4YAI/DA4YAI-0001_01.jpg','BEST SELLER'],
+['Daily Oversized Tee — Sand','Áo thun oversize · Cotton',299000,'beige','oversize','M L XL','https://static.ftshp.digital/img/p/9/4/2/1/4/2/942142.jpg','NEW'],
+['Offbeat Graphic Tee — Black','Áo thun graphic · Cotton',329000,'black','graphic','S M L XL','https://www.brandsdemocracy.com/cdn/shop/products/dickies_t-shirt_DK0A4XC9-DS0_4.jpg?v=1675849927&width=1200','LIMITED'],
+['Soft Cotton Tee — Grey','Áo thun basic · Cotton',279000,'grey','basic','S M L XL','https://images.asos-media.com/products/dickies-grainfield-graphic-t-shirt-in-white/205036313-1-white?%24n_640w%24=&fit=constrain&wid=700',''],
+['Urban Logo Tee — White','Áo thun graphic · Cotton',319000,'white','graphic','S M L XL','https://images.asos-media.com/products/dickies-service-screw-graphic-back-print-t-shirt-in-black/207973477-1-black?%24n_640w%24=&fit=constrain&wid=700',''],
+['Everyday Boxy Tee — Blue','Áo thun oversize · Cotton',349000,'blue','oversize','M L XL','https://images.asos-media.com/products/dickies-bridger-town-back-print-t-shirt-in-khaki/207052461-1-khaki?%24n_640w%24=&fit=constrain&wid=700','NEW'],
+['Minimal Stitch Tee — Beige','Áo thun basic · Cotton',289000,'beige','basic','S M L XL','https://imageseu.urbndata.com/is/image/UrbanOutfittersEU/0214633670043_005_b?%24xlarge%24=&fit=constrain&qlt=80&wid=700',''],
+['Street Archive Tee — Black','Áo thun graphic · Cotton',359000,'black','graphic','S M L XL','https://www.bfgcdn.com/1500_1500_90/216-5690/dickies-mechanic-s-s-tee-t-shirt-detail-4.jpg',''],
+['Relax Fit Tee — White','Áo thun oversize · Cotton',299000,'white','oversize','M L XL','https://d2g420rz4bavii.cloudfront.net/itemimg/DA4YAI/DA4YAI-0001_01.jpg',''],
+['Classic Polo Tee — Black','Áo polo · Cotton',389000,'black','polo','S M L XL','https://static.ftshp.digital/img/p/9/4/2/1/4/2/942142.jpg',''],
+['Mono Logo Tee — Grey','Áo thun graphic · Cotton',319000,'grey','graphic','S M L XL','https://www.brandsdemocracy.com/cdn/shop/products/dickies_t-shirt_DK0A4XC9-DS0_4.jpg?v=1675849927&width=1200',''],
+['Daily Essential Tee — Black','Áo thun basic · Cotton',259000,'black','basic','S M L XL','https://images.asos-media.com/products/dickies-grainfield-graphic-t-shirt-in-white/205036313-1-white?%24n_640w%24=&fit=constrain&wid=700','']
+];
+let products=loadProducts(),editing=-1;
+function loadProducts(){try{return JSON.parse(localStorage.getItem(KEY))||defaults.map(p=>[...p])}catch(e){return defaults.map(p=>[...p])}}
+function save(){localStorage.setItem(KEY,JSON.stringify(products));render();toast('Đã lưu. Mở trang cửa hàng để xem thay đổi.')}
+function money(n){return new Intl.NumberFormat('vi-VN').format(n)+'₫'}
+function render(){document.getElementById('stats').textContent=products.length+' sản phẩm đang được quản lý';document.getElementById('productRows').innerHTML=products.map((p,i)=>`<tr><td><div class="product"><img src="${escapeAttr(p[6])}" alt=""><span>${escapeHtml(p[0])}</span></div></td><td>${escapeHtml(p[1])}</td><td>${money(Number(p[2])||0)}</td><td>${escapeHtml(p[5])}</td><td><div class="rowactions"><button onclick="editProduct(${i})">Sửa</button><button class="del" onclick="deleteProduct(${i})">Xóa</button></div></td></tr>`).join('')||'<tr><td colspan="5" class="muted">Chưa có sản phẩm nào.</td></tr>'}
+function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function escapeAttr(s){return escapeHtml(s)}
+function resetForm(){document.getElementById('productForm').reset();document.getElementById('sizes').value='S M L XL';editing=-1;document.getElementById('formTitle').textContent='THÊM SẢN PHẨM MỚI';document.getElementById('saveBtn').textContent='LƯU SẢN PHẨM';document.getElementById('cancelBtn').hidden=true}
+function editProduct(i){editing=i;let p=products[i];['name','subtitle','price','color','type','sizes','image','tag'].forEach((id,j)=>document.getElementById(id).value=p[[0,1,2,3,4,5,6,7][j]]??'');document.getElementById('formTitle').textContent='CHỈNH SỬA SẢN PHẨM';document.getElementById('saveBtn').textContent='CẬP NHẬT';document.getElementById('cancelBtn').hidden=false;window.scrollTo({top:0,behavior:'smooth'})}
+function deleteProduct(i){if(!confirm('Bạn chắc chắn muốn xóa sản phẩm này?'))return;products.splice(i,1);save();if(editing===i)resetForm()}
+document.getElementById('productForm').addEventListener('submit',e=>{e.preventDefault();let p=[document.getElementById('name').value.trim(),document.getElementById('subtitle').value.trim(),Number(document.getElementById('price').value),document.getElementById('color').value,document.getElementById('type').value,document.getElementById('sizes').value.trim().toUpperCase(),document.getElementById('image').value.trim(),document.getElementById('tag').value.trim()];if(editing<0)products.push(p);else products[editing]=p;save();resetForm()});
+document.getElementById('cancelBtn').addEventListener('click',resetForm);
+function toast(s){let t=document.getElementById('toast');t.textContent=s;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2300)}
+window.addEventListener('storage',e=>{if(e.key===KEY){products=loadProducts();render()}});
+render();
+</script>
+</body>
+</html>
